@@ -1,0 +1,77 @@
+﻿@model IEnumerable<ProductManagementApp.Models.ProductViewModel>
+@{
+    ViewData["Title"] = "Quản lý sản phẩm khuyến mãi";
+    // Định dạng tiền tệ VNĐ
+    var culture = new System.Globalization.CultureInfo("vi-VN");
+}
+
+<div class="container mt-5">
+    <div class="row mb-4">
+        <div class="col">
+            <h2 class="text-primary"><i class="bi bi-box-seam"></i> Hệ thống Quản lý Sản phẩm</h2>
+            <p class="text-muted">Áp dụng SOLID & Strategy Pattern trong ASP.NET Core MVC</p>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <table class="table table-hover align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Tên sản phẩm</th>
+                        <th>Tồn kho</th>
+                        <th>Loại Khuyến Mãi</th>
+                        <th>Giá Gốc</th>
+                        <th>Giá Bán Thực Tế</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td><strong>#@item.Id</strong></td>
+                            <td>@item.Name</td>
+                            <td>
+                                <span class="badge @(item.Stock > 10 ? "bg-success" : "bg-warning")">
+                                    @item.Stock sản phẩm
+                                </span>
+                            </td>
+                            <td>
+                                @if (item.DiscountBadge == "None")
+                                {
+                                    <span class="badge bg-secondary">Không giảm</span>
+                                }
+                                @if (item.DiscountBadge == "Clearance")
+                                {
+                                    <span class="badge bg-info">Xả kho (-20%)</span>
+                                }
+                                @if (item.DiscountBadge == "Vip")
+                                {
+                                    <span class="badge bg-warning text-dark">VIP (-30%)</span>
+                                }
+                                @if (item.DiscountBadge == "FlashSale")
+                                {
+                                    <span class="badge bg-danger">Flash Sale (-50%)</span>
+                                }
+                            </td>
+                            <td><del class="text-muted">@item.OriginalPrice.ToString("C0", culture)</del></td>
+                            <td>
+                                @if (item.OriginalPrice > item.DiscountedPrice)
+                                {
+                                    <strong class="text-danger fs-5">@item.DiscountedPrice.ToString("C0", culture)</strong>
+                                }
+                                else
+                                {
+                                    <strong class="text-success fs-5">@item.DiscountedPrice.ToString("C0", culture)</strong>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
